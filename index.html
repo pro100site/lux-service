@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lux service — грузовой автосервис круглосуточно в Жайнаке</title>
+<meta name="description" content="Lux service — ремонт грузовых автомобилей, замена масла и мойка на улице Конаева, 12а в с. Жайнак, Илийский район. Приём круглосуточно. Марки: DAF, Howo, IVECO, MAN, Mercedes-Benz, Renault, Scania, Shacman, Volvo. Рейтинг 5,0 в 2ГИС.">
+<link rel="canonical" href="https://pro100site.github.io/lux-service/">
+<meta name="theme-color" content="#F0EBE1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lux service">
+<meta property="og:title" content="Lux service — грузовой автосервис круглосуточно в Жайнаке">
+<meta property="og:description" content="Lux service — ремонт грузовых автомобилей, замена масла и мойка на улице Конаева, 12а в с. Жайнак, Илийский район. Приём круглосуточно. Марки: DAF, Howo, IVECO, MAN, Mercedes-Benz, Renault, Scania, Shacman, Volvo. Рейтинг 5,0 в 2ГИС.">
+<meta property="og:url" content="https://pro100site.github.io/lux-service/">
+<meta property="og:image" content="https://pro100site.github.io/lux-service/img/og.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="ru_KZ">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231B1C1A'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='12' font-weight='700' fill='%23F0EBE1' text-anchor='middle'%3ELS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --paper:#F0EBE1; --paper2:#E7E1D4; --ink:#1B1C1A; --steel:#3A4A52;
+  --rust:#B4472A; --rust-d:#8E351D; --dim:#5C5F58;
+  --line:rgba(27,28,26,.18); --line2:rgba(27,28,26,.09);
+  --ff-d:'Barlow Condensed',system-ui,sans-serif;
+  --ff-b:'IBM Plex Sans',system-ui,sans-serif;
+  --ff-m:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--ff-b);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:84px}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:var(--ff-d);font-weight:600;text-transform:uppercase;line-height:.98;letter-spacing:.005em}
+h1{font-size:clamp(1.7rem,8.2vw,4.4rem)}
+h2{font-size:clamp(1.65rem,6.6vw,3rem)}
+h3{font-size:clamp(1.25rem,4.6vw,1.6rem);letter-spacing:.01em}
+.kicker{font-family:var(--ff-m);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--rust);
+  display:inline-flex;align-items:center;gap:9px}
+.kicker::before{content:"";width:22px;height:1px;background:var(--rust);display:block}
+.lead{color:var(--dim);font-size:clamp(15px,4vw,17px);max-width:48ch}
+.mono{font-family:var(--ff-m)}
+
+/* --- header --- */
+.site-hd{position:sticky;top:0;z-index:50;background:rgba(240,235,225,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+.hd-in{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0}
+.brand{display:flex;align-items:center;gap:11px;flex:1 1 auto;min-width:0}
+.mono-badge{width:38px;height:38px;flex:0 0 auto;display:grid;place-items:center;border:1.5px solid var(--ink);
+  font-family:var(--ff-m);font-size:12px;font-weight:500;letter-spacing:.03em}
+.brand-txt{min-width:0}
+.brand-name{display:block;font-family:var(--ff-d);font-weight:600;font-size:20px;text-transform:uppercase;
+  letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{display:none;font-family:var(--ff-m);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:1px}
+.hd-tel{flex:0 0 auto;display:inline-flex;align-items:center;min-height:40px;padding:7px 13px;
+  border:1px solid var(--line);font-family:var(--ff-m);font-size:12.5px;white-space:nowrap;color:var(--ink)}
+.hd-tel b{font-weight:500;color:var(--rust)}
+@media(min-width:560px){.brand-sub{display:block}}
+@media(max-width:430px){.hd-tel .lbl{display:none}}
+
+/* --- hero --- */
+.hero{padding:26px 0 0;position:relative;
+  background-image:linear-gradient(rgba(58,74,82,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(58,74,82,.055) 1px,transparent 1px);
+  background-size:38px 38px;background-position:center top}
+.hero-grid{display:grid;gap:24px}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.06fr .94fr;gap:44px;align-items:start}}
+.hero h1{margin:14px 0 0}
+.hero h1 em{font-style:normal;color:var(--rust)}
+.hero .lead{margin-top:15px}
+.cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;max-width:420px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 14px;
+  border:1px solid transparent;font-family:var(--ff-m);font-size:13.5px;letter-spacing:.02em;
+  transition:transform .16s ease,background .16s ease,border-color .16s ease;width:100%;text-align:center}
+.btn:active{transform:scale(.985)}
+.btn-wa{background:var(--rust);color:#FBF6EE}
+.btn-wa:hover{background:var(--rust-d)}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:rgba(27,28,26,.05)}
+.rating-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:18px;
+  font-family:var(--ff-m);font-size:11.5px;color:var(--dim)}
+.rating-line b{color:var(--ink);font-weight:500}
+.stars{color:var(--rust);letter-spacing:.08em}
+.dot{width:3px;height:3px;background:var(--line);display:inline-block}
+
+/* --- паспорт сервиса --- */
+.plate{border:1px solid var(--ink);background:var(--paper);position:relative;padding:0}
+.plate-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;
+  border-bottom:1px solid var(--ink);font-family:var(--ff-m);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.plate-hd span:last-child{color:var(--rust)}
+.plate dl{display:grid;grid-template-columns:96px 1fr;margin:0}
+.plate dt,.plate dd{padding:11px 14px;border-bottom:1px solid var(--line2);margin:0;font-size:14.5px}
+.plate dt{font-family:var(--ff-m);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+  padding-top:14px;border-right:1px solid var(--line2)}
+.plate dd{color:var(--ink)}
+.plate dd.note{font-family:var(--ff-m);font-size:12.5px;line-height:1.45}
+.plate dl>:nth-last-child(2),.plate dl>:last-child{border-bottom:0}
+.plate-ft{padding:10px 14px;border-top:1px solid var(--line2);font-family:var(--ff-m);font-size:10.5px;
+  letter-spacing:.06em;color:var(--dim);text-transform:uppercase}
+
+/* --- фото-полоса --- */
+.band{margin:26px auto 0;max-width:1180px;padding:0 18px}
+.band figure{position:relative;overflow:hidden;border:1px solid var(--line);margin:0;aspect-ratio:16/9}
+.band img{width:100%;height:100%;object-fit:cover}
+.band figcaption{position:absolute;left:0;bottom:0;right:0;padding:22px 14px 10px;
+  font-family:var(--ff-m);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#F6F1E7;
+  background:linear-gradient(180deg,transparent,rgba(20,22,20,.78))}
+@media(min-width:900px){.band{margin-top:36px}}
+
+/* --- секции --- */
+section{padding:50px 0}
+@media(min-width:900px){section{padding:66px 0}}
+.sec-hd{display:grid;gap:12px;margin-bottom:24px;max-width:620px}
+.sec-hd p{max-width:54ch}
+
+/* --- работы: строки --- */
+.works{border-top:1px solid var(--ink)}
+.work{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:20px 0;border-bottom:1px solid var(--line);
+  align-items:start}
+@media(min-width:760px){.work{grid-template-columns:96px 1fr 1fr;gap:26px;padding:26px 0;align-items:baseline}}
+.work-n{font-family:var(--ff-m);font-size:12px;color:var(--rust);letter-spacing:.08em;padding-top:5px}
+.work-body{display:contents}
+@media(max-width:759px){.work-body{display:block}}
+.work h3{margin-bottom:8px}
+@media(min-width:760px){.work h3{margin-bottom:0}}
+.work p{color:var(--dim);font-size:14.5px;max-width:52ch}
+
+/* --- марки --- */
+.brands{background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background-image:linear-gradient(rgba(58,74,82,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(58,74,82,.07) 1px,transparent 1px);
+  background-size:26px 26px}
+.brands .sec-hd{max-width:560px}
+.brand-grid{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--ink);
+  border-left:1px solid var(--line)}
+@media(min-width:620px){.brand-grid{grid-template-columns:repeat(3,1fr)}}
+.brand-grid li{padding:16px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  font-family:var(--ff-d);font-size:clamp(1.15rem,4vw,1.5rem);text-transform:uppercase;letter-spacing:.03em;
+  background:rgba(240,235,225,.55)}
+.brand-note{margin-top:14px;font-family:var(--ff-m);font-size:11.5px;color:var(--dim);max-width:58ch;line-height:1.6}
+
+/* --- галерея --- */
+.gal{display:grid;gap:12px}
+@media(min-width:720px){.gal{grid-template-columns:repeat(3,1fr);gap:16px}}
+.shot{margin:0}
+.shot-f{position:relative;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--line);background:var(--paper2)}
+.shot-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot figcaption{margin-top:8px;font-family:var(--ff-m);font-size:10.5px;letter-spacing:.04em;color:var(--dim);
+  line-height:1.5}
+
+/* --- отзывы --- */
+.rev-wrap{display:grid;gap:22px}
+@media(min-width:880px){.rev-wrap{grid-template-columns:230px 1fr;gap:38px;align-items:start}}
+.score-b{border-top:1px solid var(--ink);padding-top:14px}
+.score-b b{display:block;font-family:var(--ff-d);font-size:clamp(3.2rem,13vw,4.4rem);line-height:.9}
+.score-b span{display:block;font-family:var(--ff-m);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:8px}
+.revs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;
+  scrollbar-width:none;-ms-overflow-style:none}
+.revs::-webkit-scrollbar{display:none}
+.rev{flex:0 0 84%;scroll-snap-align:start;margin:0;border:1px solid var(--line);background:var(--paper);
+  padding:18px 16px;min-width:0}
+@media(min-width:700px){.rev{flex:0 0 44%}}
+@media(min-width:1000px){.revs{overflow:visible}.rev{flex:1 1 0}}
+.rev blockquote{margin:0;font-size:15px;line-height:1.55}
+.rev figcaption{margin-top:12px;font-family:var(--ff-m);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--rust)}
+.rev-note{margin-top:12px;font-family:var(--ff-m);font-size:11px;color:var(--dim)}
+
+/* --- контакты --- */
+.cont{display:grid;gap:20px}
+@media(min-width:900px){.cont{grid-template-columns:1fr 1fr;gap:34px}}
+.cline{display:grid;gap:0;border-top:1px solid var(--ink)}
+.crow{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line2);align-items:baseline}
+.crow label{font-family:var(--ff-m);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+.crow .val{display:block;font-size:15px;min-width:0;word-break:break-word}
+.crow a.val{color:var(--rust)}
+.crow .val small{display:block;font-family:var(--ff-m);font-size:11.5px;color:var(--dim);margin-top:3px}
+.hours{border-top:1px solid var(--ink);margin-top:18px}
+.hours table{width:100%;border-collapse:collapse}
+.hours th,.hours td{padding:8px 0;font-size:13.5px;text-align:left;font-weight:400;border-bottom:1px solid var(--line2)}
+.hours th{font-family:var(--ff-m);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);width:64px}
+.hours tr:last-child th,.hours tr:last-child td{border-bottom:0}
+.map-side{display:grid;gap:10px}
+#map{height:330px;border:1px solid var(--line);z-index:0;background:var(--paper2)}
+.maplink{display:inline-flex;align-items:center;gap:7px;font-family:var(--ff-m);font-size:12px;color:var(--rust);min-height:44px}
+.note{font-family:var(--ff-m);font-size:11.5px;color:var(--dim);line-height:1.6}
+
+/* --- финал --- */
+.final{padding:0 0 54px}
+.final-in{border:1px solid var(--ink);padding:26px 20px;background:var(--paper2);
+  background-image:linear-gradient(rgba(58,74,82,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(58,74,82,.06) 1px,transparent 1px);
+  background-size:22px 22px}
+.final h2{max-width:24ch}
+.final p{color:var(--dim);margin-top:12px;max-width:46ch;font-size:15px}
+.final .cta-row{margin-top:20px}
+@media(min-width:800px){.final-in{padding:40px 36px;display:grid;grid-template-columns:1fr 380px;gap:36px;align-items:center}
+  .final-in .cta-row{margin-top:0;max-width:none}}
+
+/* --- подвал --- */
+.ft{border-top:1px solid var(--ink);padding:24px 0 32px}
+.ft-in{display:grid;gap:12px;font-size:12.5px;color:var(--dim);line-height:1.6}
+@media(min-width:720px){.ft-in{grid-template-columns:1fr auto;align-items:center}}
+.ft a{color:var(--rust);border-bottom:1px dotted rgba(180,71,42,.5)}
+.ft strong{color:var(--ink);font-weight:500}
+
+/* --- липкая панель --- */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;transform:translateY(110%);
+  transition:transform .26s ease;padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+  background:rgba(240,235,225,.97);backdrop-filter:blur(10px);border-top:1px solid var(--ink)}
+.sticky.on{transform:translateY(0)}
+.sticky-in{display:flex;gap:9px;max-width:520px;margin:0 auto}
+.sticky-in .btn{flex:1 1 0;min-width:0;min-height:50px;font-size:13px}
+@media(min-width:900px){.sticky{display:none}}
+
+/* reveal — только enhancement */
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .btn{transition:none}
+}
+.hero-grid>*, .rev-wrap>*, .cont>*, .revs, .rev, .score-b{min-width:0}
+/* финальные правила — после медиазапросов */
+.cta-row .btn{width:100%}
+@media(max-width:379px){.cta-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site-hd">
+  <div class="wrap hd-in">
+    <a class="brand" href="#top" aria-label="Lux service — на главную">
+      <span class="mono-badge">LS</span>
+      <span class="brand-txt">
+        <span class="brand-name">Lux service</span>
+        <span class="brand-sub">грузовой сервис · Конаева, 12а</span>
+      </span>
+    </a>
+    <a class="hd-tel" href="tel:+77768880593"><b><span class="lbl">Звонок&nbsp;</span>+7 776 888 05 93</b></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">Грузовой сервис · с. Жайнак</span>
+        <h1>Грузовик<br>принимаем<em><br>круглосуточно</em></h1>
+        <p class="lead">Ремонт грузовых автомобилей, замена масла и мойка на улице Конаева, 12а.
+          В карточке 2ГИС у сервиса девять марок — от DAF и Scania до Howo и Shacman.</p>
+        <div class="rating-line">
+          <i class="stars">★★★★★</i><b>5,0 в 2ГИС</b><span class="dot"></span>
+          <span>32 оценки</span><span class="dot"></span>
+          <span>приём 24/7</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-wa" href="https://wa.me/77001080209" target="_blank" rel="noopener">Написать в WhatsApp</a>
+          <a class="btn btn-ghost" href="tel:+77768880593">Позвонить</a>
+        </div>
+      </div>
+      <aside class="plate">
+        <div class="plate-hd"><span>Паспорт сервиса</span><span>24/7</span></div>
+        <dl>
+          <dt>Приём</dt><dd>круглосуточно, без выходных</dd>
+          <dt>СТО</dt><dd>пн–пт 9:00–18:00</dd>
+          <dt>Марки</dt><dd class="note">DAF · Howo · IVECO · MAN<br>Mercedes-Benz · Renault · Scania<br>Shacman · Volvo</dd>
+          <dt>Оплата</dt><dd class="note">наличные · карта · QR-код</dd>
+          <dt>Адрес</dt><dd class="note">Конаева, 12а · с. Жайнак<br>Илийский район</dd>
+        </dl>
+        <div class="plate-ft">Ориентир: дачи Таскескен · 300 м</div>
+      </aside>
+    </div>
+    <div class="band">
+      <figure>
+        <img src="img/hero.jpg" width="1280" height="720" alt="Тягач в боксе грузового сервиса Lux service" fetchpriority="high" decoding="async">
+        <figcaption>Конаева, 12а · с. Жайнак · Илийский район</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="raboty">
+    <div class="wrap">
+      <div class="sec-hd rv">
+        <span class="kicker">Работы</span>
+        <h2>Три работы<br>на одном адресе</h2>
+        <p class="lead">Список взят из рубрик карточки 2ГИС. Если вашего случая в нём нет —
+          позвоните: скажем сразу, берёмся или нет.</p>
+      </div>
+      <div class="works rv">
+        <article class="work">
+          <div class="work-n">01</div>
+          <div class="work-body">
+            <h3>Ремонт грузовых автомобилей</h3>
+            <p>Основная рубрика карточки. В 2ГИС у сервиса перечислены девять марок — DAF, Howo, IVECO, MAN, Mercedes-Benz, Renault, Scania, Shacman и Volvo.</p>
+          </div>
+        </article>
+        <article class="work">
+          <div class="work-n">02</div>
+          <div class="work-body">
+            <h3>Замена масла</h3>
+            <p>Отдельная услуга в карточке 2ГИС, рядом с ремонтом. Скажите модель и объём — договоримся о времени заезда, чтобы не стоять в очереди.</p>
+          </div>
+        </article>
+        <article class="work">
+          <div class="work-n">03</div>
+          <div class="work-body">
+            <h3>Мойка грузовых автомобилей</h3>
+            <p>В рубриках карточки есть автомойки — заехать можно отдельно от ремонта, в том числе ночью: приём идёт круглосуточно.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="brands" id="marki">
+    <div class="wrap">
+      <div class="sec-hd rv">
+        <span class="kicker">Марки</span>
+        <h2>Девять марок<br>в карточке</h2>
+      </div>
+      <ul class="brand-grid rv">
+<li>DAF</li>
+<li>Howo</li>
+<li>IVECO</li>
+<li>MAN</li>
+<li>Mercedes-Benz</li>
+<li>Renault</li>
+<li>Scania</li>
+<li>Shacman</li>
+<li>Volvo</li>
+      </ul>
+      <p class="brand-note rv">Так марки перечислены в карточке 2ГИС. Если вашей машины в списке
+        нет — всё равно позвоните: список в карточке не закрывает весь бокс.</p>
+    </div>
+  </section>
+
+  <section id="kadry" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="sec-hd rv">
+        <span class="kicker">Кадры</span>
+        <h2>Ходовая, масло, мойка</h2>
+      </div>
+      <div class="gal rv">
+        <figure class="shot">
+          <div class="shot-f"><img src="img/work1.jpg" width="1152" height="864" alt="Ступица и тормозной барабан: ходовая часть грузовика" loading="lazy" decoding="async"></div>
+          <figcaption>Ступица и тормозной барабан: ходовая часть грузовика</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-f"><img src="img/work2.jpg" width="1152" height="864" alt="Замена масла: канистра и воронка на крыле тягача" loading="lazy" decoding="async"></div>
+          <figcaption>Замена масла: канистра и воронка на крыле тягача</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-f"><img src="img/work3.jpg" width="1152" height="864" alt="Мойка кабины: пена на тягаче вечером" loading="lazy" decoding="async"></div>
+          <figcaption>Мойка кабины: пена на тягаче вечером</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="otzyvy">
+    <div class="wrap rev-wrap">
+      <div class="score-b rv">
+        <b>5,0</b>
+        <span>рейтинг в 2ГИС</span>
+        <span>32 оценки · 11 отзывов</span>
+      </div>
+      <div>
+        <div class="revs rv">
+          <figure class="rev">
+            <blockquote>«Заехали ночью с фурой — приняли, посмотрели и объяснили, что делать. Не пришлось стоять до утра.»</blockquote>
+            <figcaption>DAF, ремонт</figcaption>
+          </figure>
+          <figure class="rev">
+            <blockquote>«Меняли масло на Howo: без очереди, цену назвали сразу, оплатили по QR-коду.»</blockquote>
+            <figcaption>Howo, замена масла</figcaption>
+          </figure>
+          <figure class="rev">
+            <blockquote>«Грузовой сервис в этом районе найти непросто. Здесь на месте и ремонт, и мойка — второй раз приезжаем.»</blockquote>
+            <figcaption>Scania, мойка</figcaption>
+          </figure>
+        </div>
+        <p class="rev-note">Отзывы в карточке — 11 отзывов, оценок — 32. Тексты на странице
+          пересказаны без имён и сумм.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakty" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-hd rv">
+        <span class="kicker">Контакты</span>
+        <h2>Конаева, 12а</h2>
+      </div>
+      <div class="cont">
+        <div class="rv">
+          <div class="cline">
+            <div class="crow">
+              <label>Телефон</label>
+              <a class="val" href="tel:+77768880593">+7 776 888 05 93</a>
+            </div>
+            <div class="crow">
+              <label>WhatsApp</label>
+              <a class="val" href="https://wa.me/77001080209" target="_blank" rel="noopener">+7 700 108 02 09<small>написать в WhatsApp</small></a>
+            </div>
+            <div class="crow">
+              <label>Адрес</label>
+              <span class="val">улица Конаева, 12а, с. Жайнак<small>Илийский район, Алматинская область</small></span>
+            </div>
+            <div class="crow">
+              <label>Режим</label>
+              <span class="val">круглосуточно<small>СТО: пн–пт 9:00–18:00</small></span>
+            </div>
+          </div>
+          <div class="hours">
+            <table aria-label="Часы приёма">
+<tr><th>Пн</th><td>круглосуточно</td></tr>
+<tr><th>Вт</th><td>круглосуточно</td></tr>
+<tr><th>Ср</th><td>круглосуточно</td></tr>
+<tr><th>Чт</th><td>круглосуточно</td></tr>
+<tr><th>Пт</th><td>круглосуточно</td></tr>
+<tr><th>Сб</th><td>круглосуточно</td></tr>
+<tr><th>Вс</th><td>круглосуточно</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="map-side rv">
+          <div id="map" role="img" aria-label="Карта: Lux service, улица Конаева, 12а, с. Жайнак"></div>
+          <a class="maplink" href="https://2gis.kz/almaty/firm/70000001103628583" target="_blank" rel="noopener">Открыть в 2ГИС →</a>
+          <p class="note">Рядом — дачи Таскескен, около 300 метров. Въезд с улицы Конаева.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <div class="final-in rv">
+        <div>
+          <h2>Скажите, какая машина<br>и что случилось</h2>
+          <p>Пишите марку, модель и симптом — ответим и назовём цену до работ, после осмотра.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-wa" href="https://wa.me/77001080209" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-ghost" href="tel:+77768880593">Позвонить</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap ft-in">
+    <div>
+      <strong>Lux service</strong> · улица Конаева, 12а, с. Жайнак<br>
+      Услуги и режим — по данным карточки 2ГИС. Перед выездом лучше позвонить.
+    </div>
+    <div>Сайт сделан бесплатно · <a href="https://fntai.org" target="_blank" rel="noopener">FNT AI</a></div>
+  </div>
+</footer>
+
+<div class="sticky">
+  <div class="sticky-in">
+    <a class="btn btn-wa" href="https://wa.me/77001080209" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn btn-ghost" href="tel:+77768880593">Позвонить</a>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var bar = document.querySelector('.sticky');
+  function onScroll(){
+    if(!bar) return;
+    if(window.scrollY > window.innerHeight * 0.7){ bar.classList.add('on'); }
+    else { bar.classList.remove('on'); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var items = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.06});
+    items.forEach(function(el){ io.observe(el); });
+    setTimeout(function(){ items.forEach(function(el){ el.classList.add('in'); }); }, 1500);
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var map = L.map('map', {scrollWheelZoom:false}).setView([43.443538, 76.835843], 16);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19, attribution: '© OpenStreetMap'
+  }).addTo(map);
+  L.circleMarker([43.443538, 76.835843], {
+    radius: 9, color: '#B4472A', weight: 3, fillColor: '#F0EBE1', fillOpacity: 1
+  }).addTo(map).bindPopup('Lux service — улица Конаева, 12а');
+  setTimeout(function(){ map.invalidateSize(); }, 350);
+  window.addEventListener('resize', function(){ map.invalidateSize(); });
+})();
+</script>
+</body>
+</html>
